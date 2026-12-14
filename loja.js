@@ -11,4 +11,4 @@ function carrinho(){$('m').innerHTML='<h1>Carrinho</h1>'+(cart.length?cart.map((
  if(!cart.length)return;$('fim').onclick=async()=>{const c={nome:$('nome').value.trim(),whatsapp:$('zap').value.trim(),recebimento:$('rec').value,forma:$('forma').value};if(!c.nome||!c.whatsapp)return alert('Preencha nome e WhatsApp.');
   $('fim').disabled=true;try{const o=await API.criar(c,cart.map(({nome,total,...i})=>i));cart=[];$('n').textContent=0;$('m').innerHTML=`<div class="card"><h1>Pedido ${o.id} registrado</h1><p>Total: ${R(o.total)} via ${esc(c.forma)}.</p><p>Pagamento fictício: nada foi cobrado.</p></div>`}catch(e){$('fim').disabled=false;throw e}}}
 document.addEventListener('click',e=>{const d=e.target.dataset;if(d.p)produto(d.p);if(d.r){cart.splice(+d.r,1);$('n').textContent=cart.length;carrinho()}});
-(async()=>{L=await API.loja();lista();$('q').oninput=lista;$('bc').onclick=carrinho})();
+(async()=>{L=await API.loja();lista();$('q').oninput=lista;const logo=document.querySelector('header img');logo.style.cursor='pointer';logo.onclick=()=>{$('q').value='';lista();scrollTo(0,0)};$('bc').onclick=carrinho})();
