@@ -1,0 +1,14 @@
+PUBLICAR NO GITHUB
+1. Crie um repositório e envie TODOS os arquivos desta pasta (soltos, na raiz).
+2. Settings > Pages > Deploy from a branch > main > / (root) > Save.
+Loja:   https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/
+Painel: o mesmo endereço + admin.html
+
+LIGAR LOJA E PAINEL DE VERDADE (Supabase)
+1. Crie um projeto NOVO em supabase.com.
+2. SQL Editor: cole o conteúdo de banco.sql e execute.
+3. Authentication > Users > Add user: crie o seu e-mail e uma senha forte.
+4. SQL Editor, trocando o e-mail:
+   insert into admins select id from auth.users where email = 'seu@email.com';
+5. Coloque a URL do projeto e a chave PÚBLICA (anon/publishable) em config.js e envie de novo ao GitHub.
+Nunca coloque a chave service_role ou secret em nenhum arquivo.
